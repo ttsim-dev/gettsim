@@ -41,9 +41,9 @@ jobs:
             environment: py313
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          pixi-version: v0.84.2
+          pixi-version: v0.86.0
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
           frozen: true
@@ -79,9 +79,9 @@ jobs:
         with:
           # `.ai-instructions` carries the dead-code script.
           submodules: true
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          pixi-version: v0.84.2
+          pixi-version: v0.86.0
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
           frozen: true
@@ -103,9 +103,9 @@ jobs:
       TTSIM_BEARTYPE_CLAW: '1'
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          pixi-version: v0.84.2
+          pixi-version: v0.86.0
           cache: true
           frozen: true
           environments: py314

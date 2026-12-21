@@ -1,7 +1,26 @@
-@.ai-instructions/profiles/tier-a.md @.ai-instructions/modules/jax.md
-@.ai-instructions/modules/pandas.md @.ai-instructions/modules/dags.md
+@.ai-instructions/AGENTS.md
 
 # GETTSIM
+
+## Shared standards
+
+Project tier: A (full).
+
+These files bind as much as this one. Read every matching row before your first edit,
+test or review in that area, unless its text is already in your context: Claude Code
+loads the `@` file above by itself, Codex does not. Name the files you read in your
+final report and in any handoff.
+
+| Before you work on                                                        | Read in full                                 |
+| ------------------------------------------------------------------------- | -------------------------------------------- |
+| Anything in this repository                                               | `.ai-instructions/AGENTS.md`                 |
+| Equations, probability laws, numerical tolerances                         | `.ai-instructions/modules/math.md`           |
+| JAX arrays, `xnp` code, `jit`/`vmap`/`grad`, precision                    | `.ai-instructions/modules/jax.md`, `math.md` |
+| Functions combined by dags: argument names, removed or replaced functions | `.ai-instructions/modules/dags.md`           |
+| Type aliases, exception classes, `@beartype` or its errors, `__init__.py` | `.ai-instructions/modules/beartype.md`       |
+| pandas code                                                               | `.ai-instructions/modules/pandas.md`         |
+| Figures                                                                   | `.ai-instructions/modules/plotting.md`       |
+| CUDA environments in `pyproject.toml`                                     | `.ai-instructions/modules/pixi-cuda.md`      |
 
 ## Project Overview
 
@@ -17,8 +36,9 @@ Never work around limitations in `ttsim-backend`; any such changes should be mad
 ## Common Commands
 
 ```bash
-# Run all tests
-pixi run -e py314-jax tests -n 7
+# Run all tests (NumPy backend, then JAX backend)
+pixi run -e py314 tests
+pixi run -e py314-jax tests-jax
 
 # Run a single test file
 pixi run -e py314-jax tests src/gettsim/tests_germany/test_policy_cases.py
@@ -42,7 +62,8 @@ order:
 
 1. `pixi run prek run --all-files` (quality checks: ty / ty-jax type checking, linting,
    formatting, yaml, etc.)
-1. `pixi run -e py314-jax tests -n 7` (full test suite)
+1. `pixi run -e py314 tests`, then `pixi run -e py314-jax tests-jax` (full test suite on
+   NumPy and on JAX; one suite at a time)
 
 ## Architecture
 
@@ -233,7 +254,6 @@ Functions must follow these rules for automatic vectorization:
    have else)
 1. **Function calls**: `sum`, `any`, `all` require iterable arguments; `min`, `max` take
    exactly 2 args or 1 iterable
-1. **No elif after else**: Use nested if-else instead
 
 ## Useful Imports from gettsim.tt
 
@@ -275,3 +295,6 @@ The [GETTSIM Enhancement Protocols](docs/geps/) define conventions:
 - **GEP 5**: Optional rounding via `RoundingSpec`
 - **GEP 6**: Unified architecture (namespaces, qualified names, `start_date`/`end_date`)
 - **GEP 7**: User interface (`main()` function, `MainTarget`, input/output handling)
+- **GEP 8**: Piecewise polynomials
+- **GEP 9**: Runtime type checking and the split into user and canonical types
+- **GEP 10**: Units and dimensionality
