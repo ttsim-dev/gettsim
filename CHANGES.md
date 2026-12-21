@@ -13,6 +13,14 @@ chronological order. Since v1.0, GETTSIM's versioning follows a rule inspired by
 
 All releases are available on [Anaconda.org](https://anaconda.org/conda-forge/gettsim).
 
+## Unreleased
+
+- {gh}`PRNUM` Fix the eligible size of owner-occupied homes for Arbeitslosengeld II and
+  Bürgergeld, which was too large for every household size. For four persons, the limit
+  is now 120 instead of 200 square meters until 2022, and 140 instead of 220 from 2023.
+  Accepted housing costs fall for owners whose home exceeds the correct limit.
+  ({ghuser}`hmgaudecker`)
+
 ## v1.4 — 2026-11-26
 
 - {gh}`1246` Base the income test of the Grundrentenzuschlag on the § 97a Abs. 2 SGB VI
