@@ -464,6 +464,10 @@ def berechtigte_wohnfläche_eigentum(
     tmp = parameter_berechtigte_wohnfläche_eigentum.copy()
     je_weitere_person = tmp.pop("je_weitere_person")
     max_anzahl_direkt = tmp.pop("max_anzahl_direkt")
-    for i in range(wohngeld__max_anzahl_personen["indizierung"] - max_anzahl_direkt):
-        tmp[i] = tmp[max_anzahl_direkt] + i * je_weitere_person
+    for n_p in range(
+        max_anzahl_direkt + 1, wohngeld__max_anzahl_personen["indizierung"] + 1
+    ):
+        tmp[n_p] = (
+            tmp[max_anzahl_direkt] + (n_p - max_anzahl_direkt) * je_weitere_person
+        )
     return get_consecutive_int_lookup_table_param_value(raw=tmp, xnp=xnp)  # ty: ignore[invalid-argument-type]
