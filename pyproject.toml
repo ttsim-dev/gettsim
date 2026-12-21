@@ -300,7 +300,6 @@ environment.python = ".pixi/envs/py314"
 rules.ambiguous-protocol-member = "error"
 rules.deprecated = "error"
 rules.division-by-zero = "error"
-rules.ignore-comment-unknown-rule = "error"
 rules.ineffective-final = "error"
 rules.invalid-enum-member-annotation = "error"
 rules.invalid-explicit-return = "ignore"
@@ -309,7 +308,8 @@ rules.invalid-implicit-return-in-function-with-stub-body = "ignore"  # raised fo
 rules.invalid-legacy-positional-parameter = "error"
 rules.possibly-missing-submodule = "error"
 rules.redundant-cast = "error"
-rules.unused-awaitable = "error"
+rules.unknown-rule-in-ignore-comment = "error"
+rules.unused-coroutine = "error"
 rules.unused-ignore-comment = "error"
 overrides = [
   { include = [ "docs/**" ], rules.missing-attribute = "ignore", rules.invalid-argument-type = "ignore" },

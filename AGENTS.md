@@ -1,7 +1,26 @@
-@.ai-instructions/profiles/tier-a.md @.ai-instructions/modules/jax.md
-@.ai-instructions/modules/pandas.md @.ai-instructions/modules/dags.md
+@.ai-instructions/AGENTS.md
 
 # GETTSIM
+
+## Shared standards
+
+Project tier: A (full).
+
+These files bind as much as this one. Read every matching row before your first edit,
+test or review in that area, unless its text is already in your context: Claude Code
+loads the `@` file above by itself, Codex does not. Name the files you read in your
+final report and in any handoff.
+
+| Before you work on                                                        | Read in full                                 |
+| ------------------------------------------------------------------------- | -------------------------------------------- |
+| Anything in this repository                                               | `.ai-instructions/AGENTS.md`                 |
+| Equations, probability laws, numerical tolerances                         | `.ai-instructions/modules/math.md`           |
+| JAX arrays, `xnp` code, `jit`/`vmap`/`grad`, precision                    | `.ai-instructions/modules/jax.md`, `math.md` |
+| Functions combined by dags: argument names, removed or replaced functions | `.ai-instructions/modules/dags.md`           |
+| Type aliases, exception classes, `@beartype` or its errors, `__init__.py` | `.ai-instructions/modules/beartype.md`       |
+| pandas code                                                               | `.ai-instructions/modules/pandas.md`         |
+| Figures                                                                   | `.ai-instructions/modules/plotting.md`       |
+| CUDA environments in `pyproject.toml`                                     | `.ai-instructions/modules/pixi-cuda.md`      |
 
 ## Project Overview
 
