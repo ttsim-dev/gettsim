@@ -41,7 +41,7 @@ jobs:
             environment: py313
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: v0.84.2
           cache: true
@@ -68,7 +68,7 @@ jobs:
         shell: bash -el {0}
       - name: Upload coverage reports
         if: runner.os == 'Linux' && matrix.environment == 'py314'
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
   run-ty:
@@ -79,7 +79,7 @@ jobs:
         with:
           # `.ai-instructions` carries the dead-code script.
           submodules: true
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: v0.84.2
           cache: true
@@ -103,7 +103,7 @@ jobs:
       TTSIM_BEARTYPE_CLAW: '1'
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: v0.84.2
           cache: true
